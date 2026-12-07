@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charity Details</title>
+    <link rel="stylesheet" href="charity-detail.css">
+</head>
+<body>
+
+    <header>
+        <button class="small-back-button" onclick="goBack()">⬅</button>
+
+        <h1>Charity Details</h1>
+    </header>
+
+    <main>
+        <div class="charity-container">
+            <div class="image-slider">
+                <button class="prev" onclick="prevSlide()">&#10094;</button>
+                <div id="slider-container">
+                    <div id="slider">
+                    </div>
+                </div>
+                <button class="next" onclick="nextSlide()">&#10095;</button>
+            </div>
+
+            <div class="charity-info">
+                <h2 id="charityName"></h2>
+                <p><strong>Target Amount:</strong> <span id="charityAmount"></span></p>
+                <p><strong>Created By:</strong> <span id="charityMemberUsername"></span></p>
+                <p><strong>Story:</strong> <span id="charityStory"></span></p>
+            </div>
+        </div>
+
+        <div class="progress-container">
+            <p><strong>Raised:</strong> <span id="amountCompleted"></span></p>
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+        </div>
+
+        <button id="donateNow">Donate Now</button>
+
+<section id="donorReviews">
+    <h2>Donor Reviews</h2>
+    <div id="reviewsContainer">
+        <p>No reviews yet. Be the first to donate and leave a review!</p>
+    </div>
+</section>
+
+<section id="addReviewSection">
+    <h3>Leave a Review</h3>
+    <textarea id="donorMessage" placeholder="Write your review here..."></textarea>
+    <button id="submitReview">Submit Review</button>
+</section>
+
+    </main>
+
+    <script src="charity-detail.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation Confirmation</title>
+    <link rel="stylesheet" href="styles-donor-info.css">
+</head>
+<body>    
+    <button class="small-back-button" onclick="goBack()">⬅</button>
+
+    <div class="container">
+        <h2>Donation Details</h2>
+        <div id="donationDetails">
+            <p><strong>Payment ID:</strong> <span id="paymentId"></span></p>
+            <p><strong>Amount Donated:</strong> ₹<span id="donationAmount"></span></p>
+            <p><strong>Campaign Name:</strong> <span id="campaignName"></span></p>
+            <p><strong>Status:</strong> <span id="donationStatus"></span></p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", async function () {
+            try {
+                const userResponse = await fetch("/api/get-logged-in-user");
+                const userData = await userResponse.json();
+                if (!userData || !userData.email) {
+                    throw new Error("User session not found.");
+                }
+    
+                const donationResponse = await fetch(`/api/get-donor-donations`);
+                if (!donationResponse.ok) {
+                    throw new Error("No donation records found.");
+                }
+    
+                const donations = await donationResponse.json();
+                if (donations.length === 0) {
+                    throw new Error("No donation records found.");
+                }
+    
+                let donationList = "";
+                donations.forEach(donation => {
+                    donationList += `
+                        <div>
+                            <p><strong>Payment ID:</strong> ${donation.paymentId}</p>
+                            <p><strong>Amount:</strong> ₹${donation.amount}</p>
+                            <p><strong>Campaign:</strong> ${donation.campaignId.charityName}</p>
+                            <p><strong>Status:</strong> ${donation.status}</p>
+                            <hr>
+                        </div>`;
+                });
+    
+                document.getElementById("donationDetails").innerHTML = donationList;
+            } catch (error) {
+                document.getElementById("donationDetails").innerHTML = "<h2>No donation records found.</h2>";
+                console.error("❌ Error fetching donation:", error);
+            }
+        });
+        function goBack() {
+    window.history.back();
+}
+    </script>
+    
+    
+</body>
+</html>

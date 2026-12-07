@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create a Campaign</title>
+    <link rel="stylesheet" href="create-campaign.css">
+</head>
+<body>
+    <header>
+        <button class="small-back-button" onclick="goBack()">⬅</button>
+
+        <h1>Create a Charity Campaign</h1>
+    </header>
+
+    <main id="main-content">
+        <div id="categorySelection">
+            <h2>Select a Charity Category</h2>
+            <div id="categories">
+                <button class="category-btn" data-category="education">Education & Scholarships</button>
+                <button class="category-btn" data-category="health">Health & Medical</button>
+                <button class="category-btn" data-category="disaster">Disaster Relief & Emergency Aid</button>
+                <button class="category-btn" data-category="poverty">Poverty & Homelessness</button>
+                <button class="category-btn" data-category="children">Children & Orphans</button>
+                <button class="category-btn" data-category="animals">Animal Welfare</button>
+                <button class="category-btn" data-category="environment">Environment & Sustainability</button>
+                <button class="category-btn" data-category="women">Women Empowerment</button>
+                <button class="category-btn" data-category="elderly">Elderly Care</button>
+                <button class="category-btn" data-category="community">Community Development</button>
+                <button class="category-btn" data-category="refugee">Refugee Assistance</button>
+                <button class="category-btn" data-category="lgbtq">LGBTQ+ Support</button>
+                <button class="category-btn" data-category="veterans">Veterans & Military Support</button>
+                <button class="category-btn" data-category="indigenous">Indigenous & Tribal Communities</button>
+                <button class="category-btn" data-category="mental-health">Mental Health & Well-being</button>
+            </div>
+        </div>
+
+        <div id="campaignFormContainer" style="display: none;">
+            <h2 id="selectedCategoryTitle"></h2>
+            <form id="campaignForm" enctype="multipart/form-data">
+                <input type="hidden" id="category" name="category"> 
+
+                <label for="charityName">Charity Name:</label>
+                <input type="text" id="charityName" name="charityName" required><br><br>
+
+                <label for="charityAmount">Charity Amount ($):</label>
+                <input type="number" id="charityAmount" name="charityAmount" required><br><br>
+
+                <label for="story">Reason/Story:</label>
+                <textarea id="story" name="story" required></textarea><br><br>
+
+                <label>Upload Images (Max 5):</label>
+                <input type="file" id="image1" name="images" accept="image/*"><br>
+                <input type="file" id="image2" name="images" accept="image/*"><br>
+                <input type="file" id="image3" name="images" accept="image/*"><br>
+                <input type="file" id="image4" name="images" accept="image/*"><br>
+                <input type="file" id="image5" name="images" accept="image/*"><br><br>
+
+                <button type="submit">Create Campaign</button>
+            </form>
+            <p id="message"></p>
+        </div>
+    </main>
+
+    <script src="create-campaign.js"></script>
+</body>
+</html>

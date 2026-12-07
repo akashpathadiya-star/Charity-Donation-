@@ -1,0 +1,217 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Background with HD Image */
+body {
+    background: rgb(255, 255, 255);
+    color: rgb(11, 53, 10);
+    text-align: center;
+    padding: 20px;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Dark Overlay */
+body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgb(255, 255, 255);
+    z-index: -1;
+}
+
+/* Glassmorphism Effect */
+.glass-container {
+    background: rgba(145, 17, 17, 0.999);
+    border-radius: 15px;
+    backdrop-filter: blur(12px);
+    padding: 25px;
+    margin: 30px auto;
+    width: 85%;
+    width: 1400px;
+    box-shadow: 0px 0px 20px rgb(183, 115, 115);
+}
+
+/* Header Styling */
+header {
+    background: rgb(163, 219, 241);
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0px 0px 12px rgba(209, 66, 66, 0.25);
+    transition: transform 0.3s ease-in-out;
+}
+
+header:hover {
+    transform: scale(1.02);
+}
+
+header h1 {
+    font-size: 2.8rem;
+    text-transform: uppercase;
+    text-shadow: 3px 3px 8px rgba(181, 119, 119, 0.3);
+}
+
+header p {
+    font-size: 1.3rem;
+    font-weight: 300;
+}
+
+/* Gradient Buttons */
+.btn, button {
+    
+    display: inline-block;
+    margin: 10px;
+    margin-bottom: 60px;
+    padding: 14px 22px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: rgb(0, 0, 0);
+    background: linear-gradient(135deg, #ff7b00, #ff2e00);
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+    box-shadow: 0px 0px 12px rgba(255, 99, 71, 0.85);
+}
+
+.btn:hover, button:hover {
+    background: linear-gradient(135deg, #ff5400, #ff1100);
+    box-shadow: 0px 0px 22px rgba(255, 99, 71, 1);
+    transform: scale(1.06);
+}
+
+/* Charity Impact Section */
+#charityImpact {
+    
+    text-align: center;
+    padding: 50px 20px;
+    background: rgb(163, 219, 241);
+    border-radius: 12px;
+    margin: 30px auto;
+    width: 90%;
+    width: 1400px;
+    
+    box-shadow: 0px 0px 12px rgba(138, 134, 134, 0.973);
+}
+
+#charityImpact h2 {
+    
+    font-size: 2.5rem;
+    color: #114118;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+#charityImpact p {
+    
+    font-size: 1.3rem;
+    font-weight: 300;
+    color: rgb(0, 0, 0);
+    margin-bottom: 25px;
+}
+
+/* Disaster & Impact Cards */
+.disaster-container, .impact-container {
+    display: flex;
+    margin-top: 50px;
+color: #363019;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+
+.disaster, .impact {
+    background: rgb(201, 185, 185);
+    padding: 18px;
+    border-radius: 12px;
+    width: 270px;
+    text-align: center;
+    transition: transform 0.3s ease-in-out, background 0.3s;
+    box-shadow: 0px 0px 12px rgba(138, 134, 134, 0.973);
+}
+
+.disaster:hover, .impact:hover {
+    transform: translateY(-6px);
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.disaster img, .impact img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.disaster h3, .impact h3 {
+    font-size: 1.5rem;
+    margin: 12px 0;
+    color: #2f5c38;
+}
+
+.disaster p, .impact p {
+    font-size: 1.1rem;
+    font-weight: 300;
+}
+
+/* Footer */
+footer {
+    margin-top: 35px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.2);
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+
+
+/* Icon Styling */
+.disaster img, .impact img {
+    width: 80px;  /* ✅ Reduced Size */
+    height: 80px; /* ✅ Ensures uniformity */
+    object-fit: contain;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+
+.small-back-button {
+    position: absolute;
+    top: 10px; 
+    left: 20px; 
+    width: 60px;
+    height: 40px;
+    background: #ffffff;
+    color: #000000;;
+    border: #000000;
+    font-size: 28px;
+    font-weight: bold;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 3px rgba(0, 0, 0, 0.352);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.small-back-button:hover {
+    background: #ffffff;
+    transform: scale(1.1);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.996);
+}
+
+.small-back-button:active {
+    transform: scale(0.95);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}

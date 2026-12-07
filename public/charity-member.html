@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charity Member Dashboard</title>
+    <link rel="stylesheet" href="styles-charity-member.css">
+</head>
+<body>
+    <button class="small-back-button" onclick="goBack()">⬅</button>
+
+    <div class="container">
+        <h2>Your Charity Campaigns & Donations</h2>
+
+        <label for="campaigns">Select Campaign:</label>
+        <select id="campaigns"></select>
+
+        <h3>Donations Received</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Donor Name</th>
+                    <th>Email</th>
+                    <th>Amount (INR)</th>
+                    <th>Payment ID</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="donationList">
+                <tr><td colspan="5">Loading donations...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", async function () {
+            try {
+                const response = await fetch("/api/get-charity-donations");
+                if (!response.ok) throw new Error("No campaigns found");
+
+                const data = await response.json();
+                const campaigns = data.campaigns;
+                const donations = data.donations;
+
+                if (campaigns.length === 0) {
+                    document.querySelector(".container").innerHTML = "<h2>No campaigns available.</h2>";
+                    return;
+                }
+
+                
+                const campaignSelect = document.getElementById("campaigns");
+                campaigns.forEach(campaign => {
+                    const option = document.createElement("option");
+                    option.value = campaign._id;
+                    option.textContent = campaign.charityName;
+                    campaignSelect.appendChild(option);
+                });
+
+                loadDonations(campaigns[0]._id, donations);
+
+                campaignSelect.addEventListener("change", function () {
+                    loadDonations(this.value, donations);
+                });
+            } catch (error) {
+                document.querySelector(".container").innerHTML = "<h2>Error fetching campaigns.</h2>";
+                console.error(error);
+            }
+        });
+
+        function loadDonations(campaignId, donations) {
+            const filteredDonations = donations.filter(donation => donation.campaignId === campaignId);
+            let donationRows = "";
+
+            if (filteredDonations.length === 0) {
+                donationRows = "<tr><td colspan='5'>No donations yet.</td></tr>";
+            } else {
+                filteredDonations.forEach(donation => {
+                    donationRows += `<tr>
+                        <td>${donation.anonymous ? "Anonymous" : donation.donorName}</td>
+                        <td>${donation.email}</td>
+                        <td>₹${donation.amount}</td>
+                        <td>${donation.paymentId}</td>
+                        <td>${donation.status}</td>
+                    </tr>`;
+                });
+            }
+
+            document.getElementById("donationList").innerHTML = donationRows;
+        }
+        function goBack() {
+    window.history.back();
+}
+    </script>
+</body>
+</html>

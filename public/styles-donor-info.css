@@ -1,0 +1,106 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 10px;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Background Styling */
+body {
+    background: rgba(255, 255, 255, 0.1);
+    color: rgb(12, 0, 0);
+    text-align: center;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Glassmorphism Effect */
+.container {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0px 0px 15px rgba(255, 255, 255, 0.2);
+    text-align: left;
+    animation: fadeIn 1s ease-in-out;
+}
+
+/* Heading */
+h2 {
+    font-size: 2rem;
+    color: #231d05;
+    margin-bottom: 20px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+#donationDetails {
+    font-size: 1.2rem;
+    padding: 15px;
+    background: rgba(125, 95, 95, 0.2);
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px rgba(81, 40, 40, 0.2);
+}
+
+#donationDetails p {
+    margin: 10px 0;
+    font-size: 1.1rem;
+    font-weight: 400;
+}
+
+#donationDetails strong {
+    color: #302907;
+    font-weight: bold;
+}
+
+#paymentId, #donationAmount, #campaignName, #donationStatus {
+    color: #30462f;
+    font-weight: bold;
+    text-shadow: 0px 0px 10px rgba(255, 221, 87, 0.8);
+}
+
+hr {
+    border: none;
+    height: 1px;
+    background: rgba(112, 109, 109, 0.484);
+    margin: 10px 0;
+}
+
+
+
+.small-back-button {
+    position: absolute;
+    top: 20px; 
+    left: 20px; 
+    width: 60px;
+    height: 40px;
+    background: #ffffff;
+    color: #000000;;
+    border: #000000;
+    font-size: 28px;
+    font-weight: bold;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 3px rgba(0, 0, 0, 0.352);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.small-back-button:hover {
+    background: #ffffff;
+    transform: scale(1.1);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.996);
+}
+
+.small-back-button:active {
+    transform: scale(0.95);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}

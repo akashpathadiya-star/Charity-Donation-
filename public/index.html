@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Startup Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Welcome to Crowdsourcing Charity Donation Platform</h1>
+    </header>
+    <main>
+        <a href="home.html" id="ideaGeneratorLink" class="btn">Home</a>
+            <button onclick="window.location.href='register.html'">Register</button>
+        <button onclick="window.location.href='login.html'">Login</button>
+
+        <a href="/logout" id="logoutButton" class="btn">Logout</a>
+
+    </main>
+    
+    <section id="charityInfo">
+        <h2>Challenges Faced by Humanity & Nature</h2>
+        <p>Across the world, millions of people and the environment face devastating challenges due to both natural and man-made disasters. Here are some of the most critical ones:</p>
+        
+        <div class="disaster-container">
+            <div class="disaster">
+                <img src="https://cdn-icons-png.flaticon.com/256/11598/11598106.png" alt="Natural Disaster">
+                <h3>Natural Disasters</h3>
+                <p>Hurricanes, earthquakes, floods, and wildfires leave thousands homeless and without basic necessities every year.</p>
+            </div>
+    
+            <div class="disaster">
+                <img src="https://cdn-icons-png.flaticon.com/256/6250/6250586.png" alt="War & Conflict">
+                <h3>War & Conflict</h3>
+                <p>Millions of refugees are displaced due to war, violence, and persecution, leaving them without shelter and basic human rights.</p>
+            </div>
+    
+            <div class="disaster">
+                <img src="https://cdn-icons-png.flaticon.com/256/9750/9750636.png" alt="Poverty & Hunger">
+                <h3>Poverty & Hunger</h3>
+                <p>More than 690 million people go to bed hungry each night, struggling for access to food, clean water, and healthcare.</p>
+            </div>
+    
+            <div class="disaster">
+                <img src="https://cdn-icons-png.flaticon.com/256/11191/11191748.png" alt="Climate Change">
+                <h3>Climate Change</h3>
+                <p>Rising temperatures, deforestation, and pollution are threatening the planet, leading to extreme weather and environmental loss.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section id="charityImpact">
+        <h2>How Your Charity Helps?</h2>
+        <p>Donations provide critical resources and aid to those in need. Here's how your contribution makes an impact:</p>
+        
+        <div class="impact-container">
+            <div class="impact">
+                <img src="https://cdn-icons-png.flaticon.com/128/706/706164.png" alt="Food & Water">
+                <h3>Food & Clean Water</h3>
+                <p>Your donation helps feed hungry children and families, and provides clean drinking water to prevent disease.</p>
+            </div>
+    
+            <div class="impact">
+                <img src="https://cdn-icons-png.flaticon.com/128/2968/2968946.png" alt="Medical Aid">
+                <h3>Medical Aid</h3>
+                <p>Funds go toward providing vaccines, emergency care, and healthcare services to those in need.</p>
+            </div>
+    
+            <div class="impact">
+                <img src="https://cdn-icons-png.flaticon.com/128/15566/15566694.png" alt="Disaster Relief">
+                <h3>Disaster Relief</h3>
+                <p>Charities provide emergency shelters, clothing, and support to disaster-affected regions.</p>
+            </div>
+    
+            <div class="impact">
+                <img src="https://cdn-icons-png.flaticon.com/256/10431/10431290.png" alt="Education & Empowerment">
+                <h3>Education & Empowerment</h3>
+                <p>Scholarships, school supplies, and training programs help children and adults build a better future.</p>
+            </div>
+        </div>
+    </section>
+    
+    
+    
+    <script src="app.js"></script>
+    
+
+    <script>
+        
+        fetch('/api/check-auth')
+            .then(response => response.json())
+            .then(data => {
+                if (!data.isAuthenticated) {
+                    document.getElementById('ideaGeneratorLink').style.display = 'none'; 
+                }
+            })
+            .catch(error => console.error('Error checking authentication:', error));
+    </script>
+    
+</body>
+</html>
